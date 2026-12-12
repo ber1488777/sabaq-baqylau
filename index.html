@@ -104,11 +104,11 @@ body[data-tab=home]::before{background:linear-gradient(180deg,rgba(6,16,42,.28),
 body[data-tab=form]::before{background:linear-gradient(180deg,rgba(4,30,26,.28),rgba(4,24,22,.55)),url(img/form.webp) center/cover no-repeat}
 body[data-tab=table]::before{background:linear-gradient(180deg,rgba(26,12,58,.28),rgba(20,10,46,.55)),url(img/table.webp) center/cover no-repeat}
 body[data-tab=prog]::before{background:linear-gradient(180deg,rgba(48,22,4,.28),rgba(30,14,4,.55)),url(img/prog.webp) center 30%/cover no-repeat}
-@media (max-width:640px){
- body[data-tab=home]::before{background:linear-gradient(180deg,rgba(6,16,42,.28),rgba(6,16,42,.55)),url(img/home-m.webp) 60% 35%/cover no-repeat}
- body[data-tab=form]::before{background:linear-gradient(180deg,rgba(4,30,26,.28),rgba(4,24,22,.55)),url(img/form-m.webp) 60% 50%/cover no-repeat}
- body[data-tab=table]::before{background:linear-gradient(180deg,rgba(26,12,58,.28),rgba(20,10,46,.55)),url(img/table-m.webp) 40% 50%/cover no-repeat}
- body[data-tab=prog]::before{background:linear-gradient(180deg,rgba(48,22,4,.28),rgba(30,14,4,.55)),url(img/prog-m.webp) 50% 30%/cover no-repeat}
+@media (orientation:portrait){
+ body[data-tab=home]::before{background:linear-gradient(180deg,rgba(6,16,42,.28),rgba(6,16,42,.55)),url(img/home-v.webp) center 30%/cover no-repeat}
+ body[data-tab=form]::before{background:linear-gradient(180deg,rgba(4,30,26,.28),rgba(4,24,22,.55)),url(img/form-v.webp) center 40%/cover no-repeat}
+ body[data-tab=table]::before{background:linear-gradient(180deg,rgba(26,12,58,.28),rgba(20,10,46,.55)),url(img/table-v.webp) center/cover no-repeat}
+ body[data-tab=prog]::before{background:linear-gradient(180deg,rgba(48,22,4,.28),rgba(30,14,4,.55)),url(img/prog-v.webp) center 25%/cover no-repeat}
 }
 /* фото бар беттерде: тақырып жолағы — мөлдір әйнек, мәтін ақ */
 body:is([data-tab=home],[data-tab=form],[data-tab=table],[data-tab=prog]) .hero{background:linear-gradient(90deg,rgba(3,10,28,.42) 0%,rgba(3,10,28,.18) 45%,transparent 75%);border:0;border-radius:16px;padding:20px 22px;box-shadow:none}
@@ -118,12 +118,12 @@ body:is([data-tab=home],[data-tab=form],[data-tab=table],[data-tab=prog]) .hero-
 body:is([data-tab=home],[data-tab=form],[data-tab=table],[data-tab=prog]) .hero h2::after{content:"";display:block;width:64px;height:3px;margin-top:6px;border-radius:2px;background:linear-gradient(90deg,#d4af37,#f3dc8a)}
 body:is([data-tab=home],[data-tab=form],[data-tab=table],[data-tab=prog]) main>section>.note{color:#e6eefc;text-shadow:0 1px 4px rgba(0,8,25,.8)}
 body:is([data-tab=home],[data-tab=form],[data-tab=table],[data-tab=prog]) main .card,body:is([data-tab=home],[data-tab=form],[data-tab=table],[data-tab=prog]) .kpi{box-shadow:0 12px 28px -14px rgba(0,0,0,.55)}
-@media (max-width:640px){body:is([data-tab=home],[data-tab=form],[data-tab=table],[data-tab=prog]) .hero h2{font-size:20px}}
+@media (max-width:640px){body:is([data-tab=home],[data-tab=form],[data-tab=table],[data-tab=prog]) .hero h2{font-size:20px}body:is([data-tab=home],[data-tab=form],[data-tab=table],[data-tab=prog]) .hero{min-height:190px;align-items:flex-end;margin-bottom:22px}}
 /* Кіру беті — фон-фото */
 body:has(#login:not(.hidden))::before{background:linear-gradient(180deg,rgba(5,14,40,.55),rgba(5,14,40,.78)),url(img/login.webp) center/cover no-repeat}
 #login{position:relative;z-index:1}
 #login .card{box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
-@media (max-width:640px){body:has(#login:not(.hidden))::before{background:linear-gradient(180deg,rgba(5,14,40,.55),rgba(5,14,40,.78)),url(img/login-m.webp) center/cover no-repeat}}
+@media (orientation:portrait){body:has(#login:not(.hidden))::before{background:linear-gradient(180deg,rgba(5,14,40,.55),rgba(5,14,40,.78)),url(img/login-v.webp) center/cover no-repeat}}
 /* cards */
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 1px 2px rgba(20,33,61,.04)}
 .card h2{font-size:17px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
