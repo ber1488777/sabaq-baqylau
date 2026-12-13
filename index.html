@@ -317,6 +317,87 @@ td.lvc-hi{color:#12805c} td.lvc-mid{color:#d9620b} td.lvc-lo{color:#c0262d}
 </style>
 </head>
 <body data-tab="home">
+<!-- ===== 3D кіру сахнасы (Blender) — тірі фон ===== -->
+<style>
+#scene3d{position:fixed;inset:0;z-index:0;overflow:hidden;background:#020814;pointer-events:none}
+body:not(:has(#login:not(.hidden))) #scene3d{display:none}
+body:has(#login:not(.hidden))::before{background:none!important}
+#scene3d .stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;will-change:transform}
+#scene3d .base,#scene3d canvas{position:absolute;left:0;top:0;width:1920px;height:1080px}
+#scene3d .med{position:absolute;left:0;top:140px;width:624px;height:624px}
+#scene3d .orb{position:absolute;animation:s3float var(--d) ease-in-out var(--dl) infinite alternate}
+@keyframes s3float{from{transform:translateY(calc(var(--a) * -1))}to{transform:translateY(var(--a))}}
+#scene3d .veil{position:absolute;inset:0;background:radial-gradient(ellipse 42% 60% at 50% 50%,rgba(2,8,22,.55),rgba(2,8,22,0) 75%),linear-gradient(180deg,rgba(2,8,22,.15),rgba(2,8,22,.0) 40%,rgba(2,8,22,.25))}
+@media (prefers-reduced-motion:reduce){#scene3d .orb{animation:none}}
+</style>
+<div id="scene3d" aria-hidden="true">
+  <div class="stage" id="s3stage">
+    <img class="base" src="img/login3d-base.webp" alt="">
+    <canvas id="s3bokeh" width="1920" height="1080"></canvas>
+    <div id="s3orbs"></div>
+    <img class="med" src="img/login3d-medal.webp" alt="">
+  </div>
+  <div class="veil"></div>
+</div>
+<script>
+(function(){
+  var FLOAT = [{"x": 673.0, "y": 153.2, "r": 6.4, "blur": 11.2, "kind": "bwarm"}, {"x": 307.7, "y": 311.2, "r": 4.9, "blur": 12.0, "kind": "bwarm"}, {"x": 1000.5, "y": 411.1, "r": 6.2, "blur": 11.6, "kind": "bwarm"}, {"x": 1021.7, "y": 123.1, "r": 4.9, "blur": 11.0, "kind": "bwarm"}, {"x": 2128.5, "y": 326.0, "r": 6.7, "blur": 13.2, "kind": "bwarm"}, {"x": 442.1, "y": 65.8, "r": 7.7, "blur": 10.7, "kind": "bwarm"}, {"x": 2016.2, "y": -230.3, "r": 3.9, "blur": 12.7, "kind": "bcool"}, {"x": 1717.7, "y": 180.8, "r": 3.4, "blur": 11.9, "kind": "bcool"}, {"x": 452.7, "y": 263.3, "r": 8.5, "blur": 11.4, "kind": "bcool"}, {"x": -450.4, "y": -222.2, "r": 4.6, "blur": 13.2, "kind": "bcool"}, {"x": 584.2, "y": 191.4, "r": 25.1, "blur": 3.1, "kind": "cyan"}, {"x": 607.5, "y": 487.0, "r": 4.9, "blur": 10.8, "kind": "bcool"}, {"x": 248.5, "y": 80.9, "r": 8.3, "blur": 11.4, "kind": "bwarm"}, {"x": 100.9, "y": -25.6, "r": 7.9, "blur": 12.2, "kind": "bcool"}, {"x": 1785.4, "y": -206.0, "r": 6.6, "blur": 11.9, "kind": "bwarm"}, {"x": 2067.0, "y": 248.1, "r": 5.3, "blur": 12.4, "kind": "bwarm"}, {"x": 2118.1, "y": 525.6, "r": 4.8, "blur": 13.4, "kind": "bwarm"}, {"x": 1295.5, "y": -171.9, "r": 9.9, "blur": 10.7, "kind": "bwarm"}, {"x": 1061.0, "y": -185.7, "r": 4.3, "blur": 11.0, "kind": "bwarm"}, {"x": -337.8, "y": 205.9, "r": 6.7, "blur": 13.3, "kind": "bcool"}, {"x": 1120.4, "y": 42.2, "r": 9.3, "blur": 11.3, "kind": "bwarm"}, {"x": 1072.1, "y": 359.9, "r": 4.5, "blur": 11.8, "kind": "bwarm"}, {"x": 2079.5, "y": 3.7, "r": 4.9, "blur": 12.4, "kind": "bwarm"}, {"x": 1840.2, "y": 261.9, "r": 42.1, "blur": 5.4, "kind": "cyan"}, {"x": 399.5, "y": 784.5, "r": 39.2, "blur": 2.7, "kind": "cyan"}, {"x": 1292.3, "y": 315.5, "r": 8.3, "blur": 11.5, "kind": "bwarm"}, {"x": 2135.1, "y": 511.5, "r": 8.7, "blur": 12.8, "kind": "bwarm"}, {"x": 1033.7, "y": 390.7, "r": 8.8, "blur": 10.8, "kind": "bwarm"}, {"x": 278.3, "y": 435.7, "r": 5.2, "blur": 11.5, "kind": "bwarm"}, {"x": 1811.6, "y": 49.8, "r": 7.2, "blur": 12.5, "kind": "bwarm"}, {"x": 2140.6, "y": 414.7, "r": 4.1, "blur": 12.2, "kind": "bcool"}, {"x": 1798.3, "y": -71.9, "r": 9.0, "blur": 12.1, "kind": "bwarm"}, {"x": 905.6, "y": 437.8, "r": 8.5, "blur": 10.7, "kind": "bcool"}, {"x": 1124.6, "y": 39.9, "r": 5.6, "blur": 11.3, "kind": "bwarm"}, {"x": 1344.7, "y": 50.9, "r": 6.2, "blur": 11.0, "kind": "bwarm"}, {"x": -128.9, "y": -157.8, "r": 5.6, "blur": 12.3, "kind": "bwarm"}, {"x": 907.8, "y": 136.5, "r": 9.0, "blur": 10.8, "kind": "bwarm"}, {"x": 1957.7, "y": 386.5, "r": 5.5, "blur": 12.8, "kind": "bwarm"}, {"x": 1295.7, "y": 250.5, "r": 28.4, "blur": 2.7, "kind": "gold"}, {"x": 691.4, "y": 29.4, "r": 6.0, "blur": 10.6, "kind": "bcool"}, {"x": 205.4, "y": -91.8, "r": 4.1, "blur": 12.6, "kind": "bwarm"}, {"x": 226.0, "y": 28.0, "r": 6.1, "blur": 11.4, "kind": "bwarm"}, {"x": -398.8, "y": 29.4, "r": 5.0, "blur": 12.7, "kind": "bwarm"}, {"x": 42.4, "y": 220.2, "r": 39.7, "blur": 5.4, "kind": "gold"}, {"x": 1367.2, "y": 415.7, "r": 6.6, "blur": 11.6, "kind": "bwarm"}, {"x": 22.3, "y": 314.7, "r": 5.9, "blur": 12.8, "kind": "bcool"}, {"x": 921.4, "y": -72.0, "r": 4.7, "blur": 11.7, "kind": "bwarm"}, {"x": 1518.0, "y": -158.3, "r": 5.2, "blur": 10.8, "kind": "bwarm"}, {"x": 787.4, "y": 182.3, "r": 4.4, "blur": 11.4, "kind": "bwarm"}, {"x": 2294.6, "y": 371.5, "r": 4.6, "blur": 12.9, "kind": "bwarm"}, {"x": 1174.1, "y": 7.0, "r": 7.1, "blur": 10.8, "kind": "bwarm"}, {"x": -49.6, "y": 709.6, "r": 46.1, "blur": 1.0, "kind": "gold"}, {"x": 1890.3, "y": -37.4, "r": 3.7, "blur": 11.8, "kind": "bcool"}, {"x": -380.7, "y": -81.5, "r": 5.4, "blur": 13.1, "kind": "bwarm"}, {"x": 1634.9, "y": -117.6, "r": 3.8, "blur": 12.3, "kind": "bwarm"}, {"x": 1424.8, "y": 264.6, "r": 7.2, "blur": 11.6, "kind": "bwarm"}, {"x": 1202.2, "y": 186.3, "r": 9.4, "blur": 10.2, "kind": "bwarm"}, {"x": -124.2, "y": -103.6, "r": 7.9, "blur": 13.3, "kind": "bwarm"}, {"x": 1900.5, "y": 416.4, "r": 22.9, "blur": 2.6, "kind": "gold"}, {"x": 1426.1, "y": 813.2, "r": 37.4, "blur": 4.1, "kind": "gold"}, {"x": 941.7, "y": 45.8, "r": 8.7, "blur": 11.2, "kind": "bwarm"}, {"x": 282.0, "y": 178.4, "r": 5.7, "blur": 11.3, "kind": "bwarm"}, {"x": -113.9, "y": 362.8, "r": 7.8, "blur": 12.8, "kind": "bwarm"}, {"x": 1060.0, "y": 535.0, "r": 3.9, "blur": 11.0, "kind": "bcool"}, {"x": 744.7, "y": 354.6, "r": 4.9, "blur": 11.3, "kind": "bwarm"}, {"x": -21.0, "y": 243.4, "r": 7.4, "blur": 11.5, "kind": "bcool"}, {"x": 361.5, "y": -138.1, "r": 4.7, "blur": 11.7, "kind": "bwarm"}, {"x": 367.6, "y": 119.1, "r": 5.9, "blur": 11.7, "kind": "bwarm"}, {"x": 533.4, "y": 195.6, "r": 6.0, "blur": 12.0, "kind": "bwarm"}, {"x": 1242.8, "y": -192.3, "r": 8.4, "blur": 11.8, "kind": "bwarm"}, {"x": 647.7, "y": -5.6, "r": 4.2, "blur": 10.6, "kind": "bwarm"}, {"x": -196.6, "y": 101.0, "r": 3.9, "blur": 13.2, "kind": "bcool"}, {"x": -118.8, "y": 130.0, "r": 8.6, "blur": 12.7, "kind": "bwarm"}, {"x": 1110.8, "y": 388.6, "r": 6.6, "blur": 11.8, "kind": "bcool"}, {"x": 1489.9, "y": 377.0, "r": 6.8, "blur": 11.8, "kind": "bwarm"}, {"x": 2129.4, "y": -91.0, "r": 7.1, "blur": 13.3, "kind": "bcool"}, {"x": 825.8, "y": 54.7, "r": 8.3, "blur": 10.7, "kind": "bwarm"}, {"x": 651.4, "y": 457.5, "r": 7.5, "blur": 11.9, "kind": "bwarm"}];
+  var HORIZON = 335;               // desk horizon in scene pixels
+  var stage = document.getElementById('s3stage');
+  function layout(){
+    var vw = innerWidth, vh = innerHeight, s = Math.max(vw / 1920, vh / 1080);
+    var ax = vw < vh ? 0.18 : 0.5;  // portrait phones: keep the medallion in view
+    var x = (vw - 1920 * s) * ax, y = (vh - 1080 * s) * 0.5;
+    stage.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+  }
+  addEventListener('resize', layout); layout();
+
+  // floating orbs (sprite = sphere diameter / 0.907)
+  var box = document.getElementById('s3orbs');
+  FLOAT.filter(function(o){ return o.kind === 'gold' || o.kind === 'cyan'; }).forEach(function(o, i){
+    var im = new Image(), w = 2 * o.r / 0.907;
+    im.src = 'img/login3d-orb-' + o.kind + '.webp'; im.className = 'orb'; im.alt = '';
+    im.style.cssText = 'left:' + (o.x - w / 2) + 'px;top:' + (o.y - w / 2) + 'px;width:' + w + 'px;height:' + w + 'px;' +
+      (o.blur > 0.8 ? 'filter:blur(' + Math.min(o.blur * 0.55, 9).toFixed(1) + 'px);' : '') +
+      '--a:' + (6 + (i * 37) % 9) + 'px;--d:' + (3.6 + (i * 13) % 30 / 10) + 's;--dl:-' + ((i * 7) % 40 / 10) + 's';
+    box.appendChild(im);
+  });
+
+  // twinkling bokeh lights + their soft reflection in the glossy desk
+  var cv = document.getElementById('s3bokeh'), cx = cv.getContext('2d');
+  function dot(rgb){
+    var c = document.createElement('canvas'); c.width = c.height = 128; var g = c.getContext('2d');
+    var gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    gr.addColorStop(0, 'rgba(' + rgb + ',1)'); gr.addColorStop(0.45, 'rgba(' + rgb + ',.85)');
+    gr.addColorStop(0.75, 'rgba(' + rgb + ',.25)'); gr.addColorStop(1, 'rgba(' + rgb + ',0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return c;
+  }
+  var WARM = dot('255,206,120'), COOL = dot('130,200,255');
+  var B = FLOAT.filter(function(o){ return o.kind === 'bwarm' || o.kind === 'bcool'; }).map(function(o, i){
+    return { x: o.x, y: o.y, d: Math.max(10, 2 * (o.r + o.blur)), img: o.kind === 'bwarm' ? WARM : COOL,
+             w: 0.6 + (i * 0.37) % 1.4, p: i * 1.7, a: 0.55 + (i * 0.13) % 0.4 };
+  });
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function draw(t){
+    cx.clearRect(0, 0, 1920, 1080); t = t / 1000;
+    cx.globalCompositeOperation = 'lighter';
+    B.forEach(function(b){
+      var tw = still ? 0.8 : 0.55 + 0.45 * Math.sin(t * b.w + b.p);
+      var y = b.y + (still ? 0 : Math.sin(t * 0.25 + b.p) * 4);
+      if (y > HORIZON) return;
+      cx.globalAlpha = b.a * tw; cx.drawImage(b.img, b.x - b.d / 2, y - b.d / 2, b.d, b.d);
+      var ry = 2 * HORIZON - y;                         // mirrored in the desk
+      if (ry < 1080) { cx.globalAlpha = b.a * tw * 0.16; cx.drawImage(b.img, b.x - b.d / 2, ry - b.d * 0.8, b.d, b.d * 1.6); }
+    });
+    cx.globalAlpha = 1;
+    var on = getComputedStyle(document.getElementById('scene3d')).display !== 'none';
+    if (!still && !document.hidden && on) requestAnimationFrame(draw);
+    else if (!still) setTimeout(function(){ requestAnimationFrame(draw); }, 500);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
 
 <!-- ================= КІРУ ================= -->
 <div id="login" class="login">
