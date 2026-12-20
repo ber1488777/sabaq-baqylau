@@ -307,6 +307,136 @@ td.lvc-hi{color:#12805c} td.lvc-mid{color:#d9620b} td.lvc-lo{color:#c0262d}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#14213d;color:#fff;padding:10px 16px;border-radius:10px;z-index:20;max-width:92vw;box-shadow:0 6px 24px rgba(0,0,0,.25)}
 #toast.bad{background:var(--lo)}
 @media (max-width:640px){.top h1{font-size:15px}.top .sub{display:none}.seg button{width:48px}.hero h2{font-size:17px}.hero-ic{width:38px;height:38px}}
+
+/* === v4 (2026-12): «смокинг» — ақ көйлек, қара лацкан, 3D көбелек; жылы ашық фон, бір алтын акцент === */
+:root{--gold:#b8913f;--gold-l:#e9cf8e;--em:linear-gradient(135deg,#2f55a4 0%,#1b3678 55%,#0f1f4d 100%);--em-d:#0f1f4d;--em-m:#25478f;--paper:#f7f9fc;--lap:clamp(56px,15vw,290px);--ease:cubic-bezier(.2,.7,.2,1)}
+body[data-tab]{--acc:#161616;--acc-l:#eef2f7;--acc-d:#000;--ink:#151515;--muted:#5a6170;--line:#dde3ec;--bg:var(--paper)}
+html{background:#e6edf6}
+body,body[data-tab],body:is([data-tab=home],[data-tab=form],[data-tab=table],[data-tab=prog],[data-tab=card]){min-height:100vh;color:var(--ink);background:linear-gradient(180deg,#fbfcfe 0,#f4f7fb 720px,#e6edf6 100%);background-attachment:scroll}
+body[data-tab]::before{background:transparent}
+body:is([data-tab=home],[data-tab=form],[data-tab=table],[data-tab=prog]) main>section>.note{color:var(--muted);text-shadow:none}
+/* шапка-смокинг */
+header.top{background:#fff;color:var(--ink);overflow:visible;border-bottom:1px solid var(--line);z-index:7}
+#hArt{display:none}
+header.top .lap{position:absolute;top:0;bottom:0;width:var(--lap);background:linear-gradient(100deg,#1d1d20,#0b0b0c 70%);pointer-events:none}
+header.top .lap.l{left:0;clip-path:polygon(0 0,100% 0,34% 100%,0 100%)}
+header.top .lap.r{right:0;clip-path:polygon(0 0,100% 0,100% 100%,66% 100%);background:linear-gradient(260deg,#1d1d20,#0b0b0c 70%)}
+header.top .bow{position:absolute;left:50%;bottom:8px;width:128px;transform:translateX(-50%);z-index:8;pointer-events:none;mix-blend-mode:multiply}
+.top-in{max-width:none;padding:26px calc(var(--lap) + 12px) 30px;text-shadow:none}
+.top h1{color:var(--ink)}
+.top .sub{color:var(--muted);font-weight:500;text-shadow:none}
+.top .logo-m{box-shadow:0 0 0 2px #151515,0 6px 14px rgba(0,0,0,.12)}
+.top .yr{background:#fff;color:var(--ink);border-color:#151515}
+.top .who{color:var(--muted)}
+.top .who #whoName{color:var(--ink)}
+.top .who .hb{background:#fff;color:var(--ink);border-color:#cfcac0}
+.top .who .hb:hover{background:var(--acc-l)}
+.top .lang{background:#fff!important;border-color:#cfcac0!important}
+.top .who .lang button{color:var(--muted)}
+.top .who .lang button.on{background:var(--em);color:#fff;box-shadow:none}
+header.top .medal-box{position:absolute;z-index:3;left:calc(var(--lap) * .36 - 52px);top:10px;width:104px;height:118px;display:block;pointer-events:none}
+header.top .medal-hd{position:absolute;left:0;top:-4px;width:104px;height:104px;object-fit:contain;z-index:1}
+/* тұғыр: қара лак, алтын жиек, жерге түскен көлеңке */
+header.top .medal-box::before{content:"";position:absolute;left:50%;bottom:-2px;width:86px;height:12px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(214,180,101,.35),transparent)}
+header.top .medal-box::after{content:"";position:absolute;left:50%;bottom:4px;width:62px;height:16px;transform:translateX(-50%);border-radius:6px 6px 10px 10px/6px 6px 14px 14px;background:linear-gradient(180deg,#2a2a2e 0,#0c0c0d 70%);box-shadow:inset 0 1.5px 0 #d6b465,inset 0 -1px 0 #8a6a2a,0 2px 4px rgba(0,0,0,.25)}
+header.top .bib{position:absolute;left:50%;top:0;bottom:0;width:min(420px,40vw);transform:translateX(-50%);pointer-events:none;
+  background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(0,0,0,.035) 22px 23px,transparent 23px 26px,rgba(255,255,255,.9) 26px 27px);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+header.top .pocket{position:absolute;right:calc(var(--lap) * .2);top:96px;width:48px;z-index:2;pointer-events:none;transform:rotate(-8deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+@media (max-width:640px){header.top .medal-box{left:5px;top:8px;width:44px;height:54px}header.top .medal-hd{width:44px;height:44px;top:-2px}header.top .medal-box::after{width:28px;height:8px;bottom:3px}header.top .medal-box::before{width:38px}header.top .pocket{width:26px;top:60px;right:calc(var(--lap) * .12)}header.top .bib{display:none}}
+/* мәзір */
+nav.tabs{background:#fff;border-top:0;border-bottom:1px solid var(--line);box-shadow:0 2px 10px -8px rgba(0,0,0,.25)}
+.tabs-in{padding:10px 16px;gap:8px}
+.tabs button{background:transparent;border:1px solid transparent;color:var(--muted);padding:6px 16px 6px 6px;transition:background-color .15s,color .15s,border-color .15s}
+.tabs button:hover{background:var(--acc-l);color:var(--ink);border-color:transparent;transform:none}
+.tabs button .ic{background:#fff!important;box-shadow:inset 0 0 0 1px #cfcac0!important;color:var(--ink)!important}
+.tabs button.on{background:var(--em);color:#fff;border-color:var(--em-d);box-shadow:0 6px 14px -8px rgba(15,31,77,.55)}
+.tabs button.on .ic{background:rgba(255,255,255,.18)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)!important}
+.tabs .navback{color:var(--ink);border-color:#cfcac0;background:#fff}
+.tabs .navback .ic{color:var(--ink)!important}
+.tabs .nsep{background:var(--line)}
+/* бөлім тақырыбы: мөлдір 3D сахна оң жақта */
+body:is([data-tab=home],[data-tab=form],[data-tab=table],[data-tab=prog]) .hero{position:relative;min-height:300px;padding:28px 8px;margin:8px 0 12px;border:0;border-radius:0;box-shadow:none;background:none;overflow:hidden}
+body[data-tab=home] .hero{min-height:400px}
+.hero .hero-art{position:absolute;right:0;top:0;height:100%;width:auto;max-width:72%;object-fit:cover;object-position:right center;pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 95%,transparent 100%),linear-gradient(0deg,transparent 0,#000 12%,#000 94%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 95%,transparent 100%),linear-gradient(0deg,transparent 0,#000 12%,#000 94%,transparent 100%);mask-composite:intersect}
+.hero .hero-art.live{aspect-ratio:1536/864}
+.hero img.hero-art{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 93%,transparent 100%),linear-gradient(0deg,transparent 0,#000 14%,#000 90%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 93%,transparent 100%),linear-gradient(0deg,transparent 0,#000 14%,#000 90%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.hero>div{position:relative;z-index:1}
+body:is([data-tab=home],[data-tab=form],[data-tab=table],[data-tab=prog]) .hero::before{display:none}
+body:is([data-tab=home],[data-tab=form],[data-tab=table],[data-tab=prog]) .hero h2{color:var(--ink);font-size:36px;text-shadow:none}
+body:is([data-tab=home],[data-tab=form],[data-tab=table],[data-tab=prog]) .hero h2::after{width:72px;background:var(--em)}
+body:is([data-tab=home],[data-tab=form],[data-tab=table],[data-tab=prog]) .hero p{color:var(--muted);font-size:16px;max-width:520px;text-shadow:none}
+body:is([data-tab=home],[data-tab=form],[data-tab=table],[data-tab=prog]) .hero-ic{width:52px;height:52px;background:var(--em);border:0;box-shadow:0 8px 18px -10px rgba(15,31,77,.65);color:#fff}
+body:is([data-tab=home],[data-tab=form],[data-tab=table],[data-tab=prog]) .banner{background:#fff;color:var(--muted);border:1px solid var(--line);border-left:3px solid var(--em-m)}
+body:is([data-tab=home],[data-tab=form],[data-tab=table],[data-tab=prog]) main .card,body:is([data-tab=home],[data-tab=form],[data-tab=table],[data-tab=prog]) .kpi{box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 24px -18px rgba(0,0,0,.25)}
+.card{border-color:var(--line)}
+.card h2::before{background:var(--em)}
+tr.avg td{background:#f2f6fa}
+.f input[readonly]{background:#f2f6fa}
+#homeSchools .sdot{display:none}
+/* Басты бет: негізгі көрсеткіштер */
+.kpis.v3{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto auto;gap:16px;margin-bottom:12px}
+.kq{grid-row:span 2;display:flex;gap:28px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 28px;transition:border-color .15s}
+.kq>div{flex:1 1 auto;min-width:0}
+.kqb{display:block;border:0;background:none;padding:0;margin:0;text-align:left;cursor:pointer;font:inherit;color:inherit;border-radius:12px}
+.kqb.ring{display:flex;flex-direction:column;align-items:center;gap:6px;flex:0 0 auto}
+.kqb.ring .rl{font-size:13.5px;color:var(--muted);font-weight:600}
+.kqb:focus-visible,.lvl3 button:focus-visible,.km button:focus-visible{outline:2px solid var(--em-m);outline-offset:2px}
+.kq:hover,.kc:hover,.km button:hover{border-color:var(--em-m)}
+.kq svg{width:168px;height:168px;flex:0 0 auto}
+.kq .lbl{font-size:14px;color:var(--muted)}
+.kq .big{display:block;font-size:44px;font-weight:600;line-height:1.05;font-variant-numeric:tabular-nums;margin:2px 0 14px}
+.lvs{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#e6ebf2;margin-bottom:10px}
+.lvs i{display:block;height:100%}
+.lvs .hi{background:var(--hi)} .lvs .mid{background:#d08a00} .lvs .lo{background:var(--lo)}
+.lvl3{display:flex;gap:6px;flex-wrap:wrap}
+.lvl3 button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;font-size:13px;color:var(--muted);cursor:pointer}
+.lvl3 button b{color:var(--ink);font-variant-numeric:tabular-nums}
+.lvl3 .d{width:8px;height:8px;border-radius:50%}
+.kc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;transition:border-color .15s}
+.kc .h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.kc .h span{font-size:14px;color:var(--muted)} .kc .h b{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums} .kc .h small{font-size:16px;color:var(--muted);font-weight:500}
+.cells{display:grid;grid-template-columns:repeat(13,1fr);gap:6px}
+.cells i{aspect-ratio:1;border-radius:5px;background:#eef2f7;border:1px solid #dde4ee;font-style:normal;font-size:11px;display:grid;place-items:center;color:#8a93a3;font-variant-numeric:tabular-nums}
+.cells i.on{background:var(--em);border-color:var(--em-d);color:#fff;font-weight:700}
+.km{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.km button{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s}
+.km b{display:block;font-size:28px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.km span{font-size:13.5px;color:var(--muted)}
+@media (max-width:980px){.kpis.v3{grid-template-columns:1fr}.kq{grid-row:auto}}
+@media (max-width:640px){.kq{flex-direction:column;align-items:flex-start;gap:14px;padding:20px}.kq svg{width:132px;height:132px}.km{gap:10px}.km button{padding:12px}.km b{font-size:22px}.cells{gap:4px}}
+/* Форма: тұрақты қорытынды және деңгей мөрі */
+#tab-form .sum{position:sticky;bottom:12px;z-index:3;background:#eef3fb;color:var(--ink);border:1px solid var(--em-m);box-shadow:0 14px 30px -18px rgba(15,31,77,.45);min-height:64px}
+#tab-form .sum b{color:var(--em-d);font-variant-numeric:tabular-nums}
+#fLevel{margin-left:auto}
+#fLevel .lvl{font-family:"Times New Roman",Tinos,serif;font-size:18px;font-weight:700;padding:4px 16px;border-radius:8px;background:transparent;border:2px solid currentColor;outline:1px solid currentColor;outline-offset:3px;transform:rotate(-4deg);animation:stampIn .24s var(--ease)}
+#fLevel .lvl.hi{color:var(--hi)} #fLevel .lvl.mid{color:var(--mid)} #fLevel .lvl.lo{color:var(--lo)}
+@keyframes stampIn{from{opacity:0;transform:rotate(-4deg) scale(1.25)}to{opacity:1;transform:rotate(-4deg) scale(1)}}
+.seg button{transition:background-color .12s,border-color .12s,color .12s}
+.seg button:hover{border-color:var(--em-m)}
+.seg button:active{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){#fLevel .lvl{animation:none}}
+@media (max-width:640px){
+  header.top .bow{width:70px;bottom:6px}
+  .top-in{padding:14px calc(var(--lap) * .75 + 4px) 18px calc(var(--lap) + 2px)}
+  .top .who{font-size:12px}
+  body:is([data-tab=home],[data-tab=form],[data-tab=table],[data-tab=prog]) .hero{min-height:0!important;padding:0 4px 8px}
+  .hero .hero-art{position:relative;display:block;width:100%;height:auto;max-width:none;margin:0 0 8px;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 12%);mask-image:linear-gradient(0deg,transparent 0,#000 12%)}
+  .hero img.hero-art{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 92%,transparent 100%),linear-gradient(0deg,transparent 0,#000 14%,#000 90%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 92%,transparent 100%),linear-gradient(0deg,transparent 0,#000 14%,#000 90%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+  body:is([data-tab=home],[data-tab=form],[data-tab=table],[data-tab=prog]) .hero h2{font-size:26px}
+  body:is([data-tab=home],[data-tab=form],[data-tab=table],[data-tab=prog]) .hero-ic{display:none}
+  nav.tabs{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:30;border-top:1px solid var(--line);border-bottom:0;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 18px -12px rgba(0,0,0,.3)}
+  .tabs-in{padding:6px;gap:4px;overflow:visible}
+  .tabs .navback,.tabs .nsep{display:none}
+  .tabs button{flex:1 1 0;min-width:0;flex-direction:column;gap:4px;padding:6px 2px;font-size:11.5px;line-height:1.15;border-radius:12px;white-space:normal;text-align:center}
+  .tabs button .ic{width:30px;height:30px}
+  main{padding-bottom:104px}
+  #toast{bottom:92px}
+  #tab-form .sum{bottom:84px}
+}
+.btn.excel,body .btn.excel{background:var(--em);border-color:var(--em-d);color:#fff}
 @media print{
   header.top,nav.tabs,.noprint,#toast,.hero{display:none!important}
   body{background:#fff;font-size:11px} main{max-width:none;padding:0}
@@ -429,8 +559,7 @@ body:has(#login:not(.hidden))::before{background:none!important}
 
 <!-- ================= ҚОЛДАНБА ================= -->
 <div id="app" class="hidden">
-<header class="top"><div class="hart" id="hArt"></div><div class="top-in">
-  <div class="logo-m"><img src="logo.png" alt="" onerror="this.remove()"></div>
+<header class="top"><div class="hart" id="hArt"></div><i class="lap l" aria-hidden="true"></i><i class="lap r" aria-hidden="true"></i><i class="bib" aria-hidden="true"></i><svg class="pocket" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="silk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#efece6"/><stop offset="1" stop-color="#d9d4ca"/></linearGradient></defs><path d="M6 32 L20 6 L30 30 Z" fill="url(#silk)" stroke="#c9a24d" stroke-width="1.4"/><path d="M24 32 L40 2 L52 31 Z" fill="url(#silk)" stroke="#c9a24d" stroke-width="1.4"/><rect x="0" y="30" width="64" height="10" rx="1.5" fill="#0b0b0c"/><rect x="0" y="30" width="64" height="1.4" fill="#2a2a2d"/></svg><span class="medal-box"><img class="medal-hd" src="img/login3d-medal.webp" alt="Сәтбаев қаласының білім бөлімі" width="104" height="104"></span><div class="top-in">
   <div><h1><span data-i18n="appName"></span> <span class="yr"></span></h1><div class="sub" data-i18n="appSub"></div></div>
   <div class="who"><span class="lang"><button data-lang="kk">ҚАЗ</button><button data-lang="ru">РУС</button><button data-lang="en">ENG</button></span><br>
     <span id="whoName"></span><br><button class="hb" id="btnRefresh"><i data-ic="refresh"></i><span data-i18n="refresh"></span></button><button class="hb" id="btnOut"><i data-ic="logout"></i><span data-i18n="logout"></span></button></div>
@@ -448,13 +577,13 @@ body:has(#login:not(.hidden))::before{background:none!important}
 
 <!-- Шолу -->
 <section id="tab-home">
-  <div class="hero"><div class="hero-ic"><i data-ic="home"></i></div><div><h2 data-i18n="tabHome"></h2><p data-i18n="hHome"></p></div></div>
+  <div class="hero"><video class="hero-art live" id="liveSchool" src="img/school-live.mp4" poster="img/school-on.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><div class="hero-ic"><i data-ic="home"></i></div><div><h2 data-i18n="tabHome"></h2><p data-i18n="hHome"></p></div></div>
   <div class="card noprint"><div class="row">
     <label class="f"><span data-i18n="year"></span><select id="hYear"></select></label>
     <label class="f"><span data-i18n="month"></span><select id="hMonth"></select></label>
     <div class="btns" style="flex:0 1 auto"><button class="btn excel" id="xlsAll"><i data-ic="excel"></i><span data-i18n="xlsAll"></span></button><button class="btn soft" id="jsonAll"><i data-ic="archive"></i><span data-i18n="backup"></span></button></div>
   </div></div>
-  <div class="kpis" id="homeKpis"></div>
+  <div class="kpis v3" id="homeKpis"></div>
   <p class="note noprint" style="margin:-8px 0 14px" data-i18n="kpiHint"></p>
   <div class="card"><h2 data-i18n="bySchools"></h2><div class="scroll" id="homeSchools"></div><p class="note noprint" data-i18n="rowHint"></p></div>
   <div class="card"><h2 data-i18n="critAvg"></h2><div id="homeCrit"></div></div>
@@ -462,7 +591,7 @@ body:has(#login:not(.hidden))::before{background:none!important}
 
 <!-- Форма -->
 <section id="tab-form" class="hidden">
-  <div class="hero"><div class="hero-ic"><i data-ic="form"></i></div><div><h2 id="formTitle"></h2><p data-i18n="hForm"></p></div></div>
+  <div class="hero"><img class="hero-art" src="img/hdr-form.webp" alt="" aria-hidden="true"><div class="hero-ic"><i data-ic="form"></i></div><div><h2 id="formTitle"></h2><p data-i18n="hForm"></p></div></div>
   <div class="card">
     <h2 data-i18n="lessonInfo"></h2>
     <div class="row">
@@ -496,7 +625,7 @@ body:has(#login:not(.hidden))::before{background:none!important}
 
 <!-- Жиынтық кесте -->
 <section id="tab-table" class="hidden">
-  <div class="hero"><div class="hero-ic"><i data-ic="table"></i></div><div><h2 data-i18n="tabTable"></h2><p data-i18n="hTable"></p></div></div>
+  <div class="hero"><img class="hero-art" src="img/hdr-table.webp" alt="" aria-hidden="true"><div class="hero-ic"><i data-ic="table"></i></div><div><h2 data-i18n="tabTable"></h2><p data-i18n="hTable"></p></div></div>
   <div class="card noprint"><div class="row">
     <div class="f" style="flex:2 1 260px"><span data-i18n="school"></span><select id="tSchool"></select></div>
     <label class="f"><span data-i18n="year"></span><select id="tYear"></select></label>
@@ -512,7 +641,7 @@ body:has(#login:not(.hidden))::before{background:none!important}
 
 <!-- Прогресс -->
 <section id="tab-prog" class="hidden">
-  <div class="hero"><div class="hero-ic"><i data-ic="prog"></i></div><div><h2 data-i18n="tabProg"></h2><p data-i18n="hProg"></p></div></div>
+  <div class="hero"><img class="hero-art" src="img/hdr-prog.webp" alt="" aria-hidden="true"><div class="hero-ic"><i data-ic="prog"></i></div><div><h2 data-i18n="tabProg"></h2><p data-i18n="hProg"></p></div></div>
   <div class="card noprint"><div class="row">
     <label class="f" style="flex:0 1 280px"><span data-i18n="year"></span><select id="pYear"></select></label>
   </div></div>
@@ -678,7 +807,7 @@ kk: {
   change:'Өзгеріс', pSubject:'Пәні', pCount:'Бақылау саны', pList:'Бақылаулар (күні – сапа)', first:'Алғашқы', last:'Соңғы', dynamics:'Динамика', lastLevel:'Соңғы деңгейі', same:'өзгеріссіз',
   back:'Артқа', strengths:'Күшті жақтары', weaknesses:'Дамыту қажет жақтары', noStrong:'Әзірге 2,5 ұпайдан жоғары критерий жоқ.', noWeak:'Барлық критерий 2 ұпай және одан жоғары.',
   swHint:'Күшті жақ — критерий бойынша орташа 2,5 ұпай және жоғары; дамыту қажет — 2 ұпайдан төмен. Барлық бақылаулар бойынша есептеледі.',
-  critProfile:'Критерийлер бойынша орташа ұпай', overallAvg:'Мұғалімнің жалпы орташа ұпайы', kpiHint:'Көрсеткішті бассаңыз, толық ақпарат ашылады.', close:'Жабу', mQuality:'Мектептердің сапа бойынша рейтингі', mAvg:'Мектептер бойынша критерийлердің орташа ұпайы', genOrg:'Жалпы білім беретін мекемелер', genOrgSub:'Барлық мектептердің орташа сапа %-ы, айлар бойынша', schoolsDyn:'Әр мектептің динамикасы', mgridHint:'Мектептің карточкасын бассаңыз, төменде оның толық көрсеткіштері ашылады.', schoolDetail:'Мектеп бойынша толық', cmpTitle:'Мектептерді салыстыру', cmpSub:'Салыстыратын мектептерді таңдаңыз (ең көбі 6). Таңдалған оқу жылы бойынша есептеледі.', cmpDyn:'Динамика: айлар бойынша сапа %-ы', cmpBar:'Салыстыру: сапа %-ы', cmpCrit:'Салыстыру: критерийлер бойынша орташа ұпай', cmpShare:'Үлес: деңгейлер бойынша бөлініс', cityLine:'Қала орташасы', cmpNeed:'Салыстыру үшін кемінде 2 мектепті таңдаңыз.', cmpMax:'Ең көбі 6 мектеп таңдауға болады.', rankHint:'Мектептің жолын бассаңыз, оның жиынтық кестесі ашылады.', trend:'Сапа динамикасы', trendNeed:'Динамиканы көру үшін кемінде екі бақылау керек.', history:'Бақылаулар тарихы',
+  critProfile:'Критерийлер бойынша орташа ұпай', overallAvg:'Мұғалімнің жалпы орташа ұпайы', kAvgShort:'Орташа ұпай', kCover:'Қамтылған мектептер', kpiHint:'Көрсеткішті бассаңыз, толық ақпарат ашылады.', close:'Жабу', mQuality:'Мектептердің сапа бойынша рейтингі', mAvg:'Мектептер бойынша критерийлердің орташа ұпайы', genOrg:'Жалпы білім беретін мекемелер', genOrgSub:'Барлық мектептердің орташа сапа %-ы, айлар бойынша', schoolsDyn:'Әр мектептің динамикасы', mgridHint:'Мектептің карточкасын бассаңыз, төменде оның толық көрсеткіштері ашылады.', schoolDetail:'Мектеп бойынша толық', cmpTitle:'Мектептерді салыстыру', cmpSub:'Салыстыратын мектептерді таңдаңыз (ең көбі 6). Таңдалған оқу жылы бойынша есептеледі.', cmpDyn:'Динамика: айлар бойынша сапа %-ы', cmpBar:'Салыстыру: сапа %-ы', cmpCrit:'Салыстыру: критерийлер бойынша орташа ұпай', cmpShare:'Үлес: деңгейлер бойынша бөлініс', cityLine:'Қала орташасы', cmpNeed:'Салыстыру үшін кемінде 2 мектепті таңдаңыз.', cmpMax:'Ең көбі 6 мектеп таңдауға болады.', rankHint:'Мектептің жолын бассаңыз, оның жиынтық кестесі ашылады.', trend:'Сапа динамикасы', trendNeed:'Динамиканы көру үшін кемінде екі бақылау керек.', history:'Бақылаулар тарихы',
   spellings:'Басқаша жазылуы:', kObs:'Бақылау саны', kLastQ:'Соңғы сапа', kChange:'Өзгеріс (алғашқымен)',
   lockedBy:'Тек авторы өзгерте алады', eNotOwner:'Бұл жазбаны тек оны енгізген әдіскер өзгерте немесе өшіре алады.',
   cityTitle:'ҚАЛА МЕКТЕПТЕРІ БОЙЫНША САБАҚ БЕРУ ПРОЦЕСІН БАҚЫЛАУДЫҢ ЖИЫНТЫҚ КӨРСЕТКІШІ', citySheet:'Қала бойынша',
@@ -736,7 +865,7 @@ ru: {
   change:'Изменение', pSubject:'Предмет', pCount:'Наблюдений', pList:'Наблюдения (дата – качество)', first:'Первое', last:'Последнее', dynamics:'Динамика', lastLevel:'Последний уровень', same:'без изменений',
   back:'Назад', strengths:'Сильные стороны', weaknesses:'Зоны роста', noStrong:'Пока нет критериев со средним 2,5 балла и выше.', noWeak:'Все критерии — 2 балла и выше.',
   swHint:'Сильная сторона — средний балл по критерию 2,5 и выше; зона роста — ниже 2. Считается по всем наблюдениям.',
-  critProfile:'Средний балл по критериям', overallAvg:'Общий средний балл учителя', kpiHint:'Нажмите на показатель, чтобы открыть подробности.', close:'Закрыть', mQuality:'Рейтинг школ по качеству', mAvg:'Средний балл по критериям в разрезе школ', genOrg:'Общеобразовательные организации', genOrgSub:'Средний % качества по всем школам, по месяцам', schoolsDyn:'Динамика по каждой школе', mgridHint:'Нажмите на карточку школы, чтобы ниже открыть её подробные показатели.', schoolDetail:'Подробно по школе', cmpTitle:'Сравнение школ', cmpSub:'Выберите школы для сравнения (не более 6). Расчёт за выбранный учебный год.', cmpDyn:'Динамика: % качества по месяцам', cmpBar:'Сравнение: % качества', cmpCrit:'Сравнение: средний балл по критериям', cmpShare:'Доля: распределение по уровням', cityLine:'Среднее по городу', cmpNeed:'Для сравнения выберите не менее 2 школ.', cmpMax:'Можно выбрать не более 6 школ.', rankHint:'Нажмите на строку школы, чтобы открыть её сводную таблицу.', trend:'Динамика качества', trendNeed:'Для динамики нужно минимум два наблюдения.', history:'История наблюдений',
+  critProfile:'Средний балл по критериям', overallAvg:'Общий средний балл учителя', kAvgShort:'Средний балл', kCover:'Охвачено школ', kpiHint:'Нажмите на показатель, чтобы открыть подробности.', close:'Закрыть', mQuality:'Рейтинг школ по качеству', mAvg:'Средний балл по критериям в разрезе школ', genOrg:'Общеобразовательные организации', genOrgSub:'Средний % качества по всем школам, по месяцам', schoolsDyn:'Динамика по каждой школе', mgridHint:'Нажмите на карточку школы, чтобы ниже открыть её подробные показатели.', schoolDetail:'Подробно по школе', cmpTitle:'Сравнение школ', cmpSub:'Выберите школы для сравнения (не более 6). Расчёт за выбранный учебный год.', cmpDyn:'Динамика: % качества по месяцам', cmpBar:'Сравнение: % качества', cmpCrit:'Сравнение: средний балл по критериям', cmpShare:'Доля: распределение по уровням', cityLine:'Среднее по городу', cmpNeed:'Для сравнения выберите не менее 2 школ.', cmpMax:'Можно выбрать не более 6 школ.', rankHint:'Нажмите на строку школы, чтобы открыть её сводную таблицу.', trend:'Динамика качества', trendNeed:'Для динамики нужно минимум два наблюдения.', history:'История наблюдений',
   spellings:'Другие написания:', kObs:'Наблюдений', kLastQ:'Последнее качество', kChange:'Изменение (к первому)',
   lockedBy:'Изменить может только автор', eNotOwner:'Эту запись может изменить или удалить только методист, который её внёс.',
   cityTitle:'СВОДНЫЕ ПОКАЗАТЕЛИ НАБЛЮДЕНИЯ ЗА ПРОЦЕССОМ ПРЕПОДАВАНИЯ ПО ШКОЛАМ ГОРОДА', citySheet:'По городу',
@@ -794,7 +923,7 @@ en: {
   change:'Change', pSubject:'Subject', pCount:'Observations', pList:'Observations (date – quality)', first:'First', last:'Latest', dynamics:'Trend', lastLevel:'Latest level', same:'no change',
   back:'Back', strengths:'Strengths', weaknesses:'Areas for growth', noStrong:'No criterion averages 2.5 or higher yet.', noWeak:'All criteria average 2 or higher.',
   swHint:'Strength: criterion average of 2.5 or higher; area for growth: below 2. Calculated across all observations.',
-  critProfile:'Average score by criterion', overallAvg:'Teacher\u2019s overall average', kpiHint:'Click a figure to see the details.', close:'Close', mQuality:'Schools ranked by quality', mAvg:'Average criterion scores by school', genOrg:'General education schools (all)', genOrgSub:'Average quality % across all schools, by month', schoolsDyn:'Trend for each school', mgridHint:'Click a school card to open its detailed figures below.', schoolDetail:'School details', cmpTitle:'Compare schools', cmpSub:'Choose schools to compare (up to 6). Calculated for the selected school year.', cmpDyn:'Trend: quality % by month', cmpBar:'Comparison: quality %', cmpCrit:'Comparison: average score by criterion', cmpShare:'Share: distribution by level', cityLine:'City average', cmpNeed:'Choose at least 2 schools to compare.', cmpMax:'You can choose up to 6 schools.', rankHint:'Click a school row to open its summary table.', trend:'Quality trend', trendNeed:'At least two observations are needed to show a trend.', history:'Observation history',
+  critProfile:'Average score by criterion', overallAvg:'Teacher\u2019s overall average', kAvgShort:'Average score', kCover:'Schools covered', kpiHint:'Click a figure to see the details.', close:'Close', mQuality:'Schools ranked by quality', mAvg:'Average criterion scores by school', genOrg:'General education schools (all)', genOrgSub:'Average quality % across all schools, by month', schoolsDyn:'Trend for each school', mgridHint:'Click a school card to open its detailed figures below.', schoolDetail:'School details', cmpTitle:'Compare schools', cmpSub:'Choose schools to compare (up to 6). Calculated for the selected school year.', cmpDyn:'Trend: quality % by month', cmpBar:'Comparison: quality %', cmpCrit:'Comparison: average score by criterion', cmpShare:'Share: distribution by level', cityLine:'City average', cmpNeed:'Choose at least 2 schools to compare.', cmpMax:'You can choose up to 6 schools.', rankHint:'Click a school row to open its summary table.', trend:'Quality trend', trendNeed:'At least two observations are needed to show a trend.', history:'Observation history',
   spellings:'Also written as:', kObs:'Observations', kLastQ:'Latest quality', kChange:'Change (vs first)',
   lockedBy:'Only the author can change it', eNotOwner:'Only the methodologist who entered this record can edit or delete it.',
   cityTitle:'SUMMARY OF LESSON OBSERVATION RESULTS ACROSS CITY SCHOOLS', citySheet:'City-wide',
@@ -1115,14 +1244,30 @@ const kpi = (icon, color, bg, val, label, key) => key
   : `<div class="kpi"><div class="ki" style="--kc:${color};--kb:${bg}">${ic(icon)}</div><div><b>${val}</b><span>${esc(label)}</span></div></div>`;
 
 /* ============ ШОЛУ ============ */
+function homeKpis(recs, a){
+  const lvColor = {hi:'var(--hi)', mid:'#d08a00', lo:'var(--lo)'};
+  const p = a.n ? a.avgPct : 0, R = 62, C = 2*Math.PI*R;
+  const ring = `<svg viewBox="0 0 148 148" aria-hidden="true"><circle cx="74" cy="74" r="${R}" fill="none" stroke="#e6ebf2" stroke-width="12"/>`
+    + (a.n ? `<circle cx="74" cy="74" r="${R}" fill="none" stroke="${lvColor[lvKey(a.avgTotal)]}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 74 74)"/>` : '')
+    + `<circle cx="74" cy="74" r="44" fill="#ffffff"/><circle cx="74" cy="74" r="44" fill="none" stroke="#25478f" stroke-width="1.5"/>`
+    + `<text x="74" y="76" text-anchor="middle" font-family="Times New Roman,Tinos,serif" font-weight="700" font-size="24" fill="#151515">${a.n ? num(a.avgTotal) : '–'}</text>`
+    + `<text x="74" y="94" text-anchor="middle" font-size="11" fill="#7a7468">/ ${MAXP}</text></svg>`;
+  const tot = a.lv.hi + a.lv.mid + a.lv.lo;
+  const seg = k => tot ? `<i class="${k}" style="width:${(a.lv[k]/tot*100).toFixed(1)}%"></i>` : '';
+  const lvb = k => `<button type="button" data-k="${k}"><span class="d" style="background:${lvColor[k]}"></span>${esc(lvName(k))} <b>${a.lv[k]}</b></button>`;
+  const seen = new Set(recs.map(r=>r.school));
+  const cells = SCHOOLS.map((s,i)=>`<i class="${seen.has(s)?'on':''}" title="${esc(SCHOOLS_L[lang][i])}">${i+1}</i>`).join('');
+  const km = (key,val,label) => `<button type="button" data-k="${key}"><b>${val}</b><span>${esc(label)}</span></button>`;
+  return `<div class="kq"><button type="button" class="kqb ring" data-k="avg">${ring}<span class="rl">${esc(t('kAvgShort'))}</span></button><div><button type="button" class="kqb" data-k="quality"><span class="lbl">${esc(t('kQuality'))}</span><span class="big">${pc(a.avgPct)}</span></button>`
+    + `<div class="lvs">${seg('hi')}${seg('mid')}${seg('lo')}</div><div class="lvl3">${lvb('hi')}${lvb('mid')}${lvb('lo')}</div>`
+    + `</div></div>`
+    + `<div class="kc"><div class="h"><span>${esc(t('kCover'))}</span><b>${seen.size} <small>/ ${SCHOOLS.length}</small></b></div><div class="cells">${cells}</div></div>`
+    + `<div class="km">${km('lessons',a.n,t('kLessons'))}${km('teachers',a.teachers,t('kTeachers'))}</div>`;
+}
 function renderHome(){
   const recs = filterYM(live(),'hYear','hMonth'), a=agg(recs);
-  $('homeKpis').innerHTML = [
-    kpi('eye','#1746a2','#e7eefc',a.n,t('kLessons'),'lessons'), kpi('users','#6a3fc8','#efe9fc',a.teachers,t('kTeachers'),'teachers'),
-    kpi('target','#0e7490','#dff2f7',pc(a.avgPct),t('kQuality'),'quality'), kpi('award','#c2650a','#fdf0e1',num(a.avgTotal),t('kAvg'),'avg'),
-    kpi('up','#12805c','#e3f5ee',a.lv.hi,t('lvHi'),'hi'), kpi('mid','#a76400','#fdf1dc',a.lv.mid,t('lvMid'),'mid'), kpi('down','#b3261e','#fde8e6',a.lv.lo,t('lvLo'),'lo')
-  ].join('');
-  $('homeKpis').querySelectorAll('button.kpi').forEach(b=>b.onclick=()=>openKpi(b.dataset.k));
+  $('homeKpis').innerHTML = homeKpis(recs, a);
+  $('homeKpis').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>openKpi(b.dataset.k));
   let h=`<table><tr><th class="n">${t('no')}</th><th>${t('school')}</th><th class="n">${t('lessons')}</th><th class="n">${t('teachers')}</th><th class="n">${t('avgScore')}</th><th>${t('qualityPct')}</th><th class="n">${t('hi')}</th><th class="n">${t('mid')}</th><th class="n">${t('lo')}</th></tr>`;
   SCHOOLS.forEach((s,i)=>{ const x=agg(recs.filter(r=>r.school===s));
     h+=`<tr class="click" data-s="${i}"><td class="n">${i+1}</td><td><span class="sdot" style="${scVar(i)}"></span>${esc(SCHOOLS_L[lang][i])}</td><td class="n sc" style="${scVar(i)}">${x.n}</td><td class="n sc" style="${scVar(i)}">${x.teachers}</td><td class="n sc${x.n?' lvc-'+lvKey(x.avgTotal):''}">${num(x.avgTotal)}</td>
@@ -1589,6 +1734,13 @@ applyLang();
   ls.del('sb_mode'); // демо режим есте сақталмайды: сайт әрқашан кіру бетінен ашылады
   const name=ls.get('sb_name')||''; $('lgName').value=name;
   const token=ls.get('sb_token'); if(token && name){ $('lgToken').value=token; await enter(GitHubStore(token), name); }
+})();
+</script>
+<script>
+/* Тірі мектеп (синемаграф): қозғалысты азайтуды сұрағандарға тоқтатылады */
+(function(){ var v=document.getElementById('liveSchool'); if(!v) return;
+  try{ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){ v.removeAttribute('autoplay'); v.pause(); } }catch(e){}
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) v.pause(); else if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)) v.play().catch(function(){}); });
 })();
 </script>
 </body>
