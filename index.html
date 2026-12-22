@@ -398,15 +398,18 @@ tr.avg td{background:#f2f6fa}
 .kc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;transition:border-color .15s}
 .kc .h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
 .kc .h span{font-size:14px;color:var(--muted)} .kc .h b{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums} .kc .h small{font-size:16px;color:var(--muted);font-weight:500}
-.cells{display:grid;grid-template-columns:repeat(13,1fr);gap:6px}
-.cells i{aspect-ratio:1;border-radius:5px;background:#eef2f7;border:1px solid #dde4ee;font-style:normal;font-size:11px;display:grid;place-items:center;color:#8a93a3;font-variant-numeric:tabular-nums}
-.cells i.on{background:var(--em);border-color:var(--em-d);color:#fff;font-weight:700}
+.cells{display:flex;flex-wrap:wrap;gap:6px}
+.cells i{border-radius:999px;background:#f3f5f9;border:1px dashed #c9d2df;font-style:normal;font-size:12.5px;line-height:1;padding:7px 11px;color:#8a93a3;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cells i.on{background:var(--em);border:1px solid var(--em-d);color:#fff;border-radius:10px;padding:6px 11px 6px 10px;display:inline-flex;flex-direction:column;gap:3px}
+.cells i.on .nm{font-weight:600}.cells i.on .nm::before{content:"✓ ";opacity:.85}
+.cells i.on .ct{font-size:11px;opacity:.85;font-weight:400;padding-left:14px}
+.cells{align-items:center}
 .km{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .km button{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s}
 .km b{display:block;font-size:28px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
 .km span{font-size:13.5px;color:var(--muted)}
 @media (max-width:980px){.kpis.v3{grid-template-columns:1fr}.kq{grid-row:auto}}
-@media (max-width:640px){.kq{flex-direction:column;align-items:flex-start;gap:14px;padding:20px}.kq svg{width:132px;height:132px}.km{gap:10px}.km button{padding:12px}.km b{font-size:22px}.cells{gap:4px}}
+@media (max-width:640px){.kq{flex-direction:column;align-items:flex-start;gap:14px;padding:20px}.kq svg{width:132px;height:132px}.km{gap:10px}.km button{padding:12px}.km b{font-size:22px}.cells{gap:5px}.cells i{font-size:12px;padding:6px 9px}}
 /* Форма: тұрақты қорытынды және деңгей мөрі */
 #tab-form .sum{position:sticky;bottom:12px;z-index:3;background:#eef3fb;color:var(--ink);border:1px solid var(--em-m);box-shadow:0 14px 30px -18px rgba(15,31,77,.45);min-height:64px}
 #tab-form .sum b{color:var(--em-d);font-variant-numeric:tabular-nums}
@@ -459,11 +462,13 @@ body:has(#login:not(.hidden))::before{background:none!important}
 @keyframes s3float{from{transform:translateY(calc(var(--a) * -1))}to{transform:translateY(var(--a))}}
 #scene3d .veil{position:absolute;inset:0;background:radial-gradient(ellipse 42% 60% at 50% 50%,rgba(2,8,22,.55),rgba(2,8,22,0) 75%),linear-gradient(180deg,rgba(2,8,22,.15),rgba(2,8,22,.0) 40%,rgba(2,8,22,.25))}
 @media (prefers-reduced-motion:reduce){#scene3d .orb{animation:none}}
+#scene3d #s3mon{position:absolute;left:0;top:0;width:840px;height:800px;transform-origin:0 0;pointer-events:none}
 </style>
 <div id="scene3d" aria-hidden="true">
   <div class="stage" id="s3stage">
     <img class="base" src="img/login3d-base.webp" alt="">
     <canvas id="s3bokeh" width="1920" height="1080"></canvas>
+    <canvas id="s3mon" width="840" height="800"></canvas>
     <div id="s3orbs"></div>
     <img class="med" src="img/login3d-medal.webp" alt="">
   </div>
@@ -525,6 +530,117 @@ body:has(#login:not(.hidden))::before{background:none!important}
     else if (!still) setTimeout(function(){ requestAnimationFrame(draw); }, 500);
   }
   requestAnimationFrame(draw);
+})();
+</script>
+<script>
+/* Кіру беті: оң жақтағы монитор — тірі экран (сандар жаңарады, бағаналар өседі, жаңа бағалаулар келеді) */
+(function(){
+  var cv = document.getElementById('s3mon'); if (!cv || !cv.getContext) return;
+  var W = cv.width, H = cv.height, g = cv.getContext('2d');
+  // screen corners in the 1920x1080 scene (measured from the render)
+  var Q = [[1468,282],[1877,273],[1923,620],[1522,668]];
+  function homography(){
+    var src = [[0,0],[W,0],[W,H],[0,H]], A = [], b = [];
+    for (var i = 0; i < 4; i++){
+      var x = src[i][0], y = src[i][1], u = Q[i][0], v = Q[i][1];
+      A.push([x,y,1,0,0,0,-u*x,-u*y]); b.push(u);
+      A.push([0,0,0,x,y,1,-v*x,-v*y]); b.push(v);
+    }
+    for (var c = 0; c < 8; c++){              // gaussian elimination
+      var mx = c; for (var r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[mx][c])) mx = r;
+      var tA = A[c]; A[c] = A[mx]; A[mx] = tA; var tb = b[c]; b[c] = b[mx]; b[mx] = tb;
+      for (var r2 = 0; r2 < 8; r2++){ if (r2 === c) continue; var f = A[r2][c] / A[c][c];
+        for (var k = c; k < 8; k++) A[r2][k] -= f * A[c][k]; b[r2] -= f * b[c]; }
+    }
+    var h = b.map(function(v, i){ return v / A[i][i]; });
+    return 'matrix3d(' + [h[0],h[3],0,h[6], h[1],h[4],0,h[7], 0,0,1,0, h[2],h[5],0,1].join(',') + ')';
+  }
+  cv.style.transform = homography();
+
+  var SH = ['С.Сейфуллин','Б.Момышұлы','№3 ЖББМ','Абай №4','№5 ЖББМ','№7 ЖББМ','Қ.Сәтбаев','№14 ЖББМ','Ә.Марғұлан','№16 ЖББМ','Ы.Алтынсарин','№25 ЖББМ','№27 ЖББМ'];
+  // each school has its own deep screen colour (top, bottom); gold text stays readable on all of them
+  var PAL = [[[36,73,143],[21,47,99]],[[24,92,104],[12,52,64]],[[110,36,58],[62,18,36]],[[30,96,70],[14,56,40]],[[78,48,130],[42,24,82]],
+             [[22,84,130],[10,46,82]],[[120,70,30],[70,38,14]],[[44,62,110],[22,32,66]],[[20,100,96],[8,58,58]],[[96,40,96],[54,20,58]],
+             [[34,80,120],[16,44,76]],[[88,56,40],[50,30,20]],[[52,70,130],[26,36,84]]];
+  function schoolOf(n){ return Math.floor(rnd(n + 3) * 13); }
+  function mix(a, b, k){ return [0,1,2].map(function(i){ return Math.round(a[i] + (b[i] - a[i]) * k); }); }
+  function rgb(c){ return 'rgb(' + c.join(',') + ')'; }
+  var SUB = ['Математика','Қазақ тілі','Физика','Ағылшын тілі','Тарих','Биология','Химия','Информатика','Әдебиет','География'];
+  var STEP = 4.5;                              // a new evaluation arrives every 4.5 s
+  function rnd(n){ var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+  function val(n){ return 0.52 + 0.36 * rnd(n) + 0.0 ; }       // bar height share
+  function ease(x){ x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 3); }
+  function rr(x, y, w, h, r){ g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  var F = '"Times New Roman", Times, serif';
+
+  function draw(t){
+    var n = Math.floor(t / STEP), ph = (t % STEP) / STEP, grow = ease(ph / 0.35);
+    var cur = schoolOf(n), prev = schoolOf(n - 1), fk = ease(ph / 0.3);
+    var c0 = mix(PAL[prev][0], PAL[cur][0], fk), c1 = mix(PAL[prev][1], PAL[cur][1], fk);
+    var bg = g.createLinearGradient(0, 0, W * 0.4, H); bg.addColorStop(0, rgb(c0)); bg.addColorStop(1, rgb(c1));
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    // faint school name watermark behind the chart
+    g.save(); g.textAlign = 'center'; g.font = 'bold 96px ' + F;
+    g.globalAlpha = 0.09 * fk; g.fillStyle = '#ffffff'; g.fillText(SH[cur], W / 2, 470);
+    if (fk < 1){ g.globalAlpha = 0.09 * (1 - fk); g.fillText(SH[prev], W / 2, 470); }
+    g.restore();
+    g.strokeStyle = 'rgba(255,255,255,.045)'; g.lineWidth = 1;
+    for (var gx = 0; gx < W; gx += 40){ g.beginPath(); g.moveTo(gx, 0); g.lineTo(gx, H); g.stroke(); }
+    for (var gy = 0; gy < H; gy += 40){ g.beginPath(); g.moveTo(0, gy); g.lineTo(W, gy); g.stroke(); }
+    // header
+    g.fillStyle = '#f3e3b8'; g.font = 'bold 40px ' + F; g.textBaseline = 'alphabetic';
+    g.fillText('Сабақты бақылау · Прогресс', 40, 70);
+    var pulse = 0.5 + 0.5 * Math.sin(t * 4);
+    g.fillStyle = 'rgba(94,230,160,' + (0.45 + 0.55 * pulse) + ')'; g.beginPath(); g.arc(W - 120, 58, 9, 0, 7); g.fill();
+    g.fillStyle = '#cfe0ff'; g.font = '24px ' + F; g.fillText('онлайн', W - 102, 66);
+    // KPI tiles
+    var q = 74 + Math.round(4 * rnd(n)), avg = (12.9 + 1.2 * rnd(n + 7)).toFixed(1), cnt = 5 + (n % 9);
+    var tiles = [[q + '%', 'Орташа сапа'], [avg, 'Орташа ұпай'], [String(cnt), 'Сабақ']];
+    tiles.forEach(function(tl, i){
+      var x = 40 + i * 258, y = 100, w = 236, h = 112, hot = (i === 2 && ph < 0.25);
+      rr(x, y, w, h, 12); g.fillStyle = hot ? 'rgba(233,207,142,.22)' : 'rgba(10,24,60,.35)'; g.fill();
+      g.strokeStyle = '#d9b66a'; g.lineWidth = 2.5; g.stroke();
+      g.fillStyle = '#8fd0ff'; g.font = 'bold 54px ' + F; g.fillText(tl[0], x + 18, y + 62);
+      g.fillStyle = '#f3e3b8'; g.font = '24px ' + F; g.fillText(tl[1], x + 18, y + 96);
+    });
+    // bar chart: the window scrolls one bar left at each new evaluation
+    var N = 7, x0 = 70, x1 = W - 40, base = 610, top = 270, bw = (x1 - x0) / N, slide = 1 - grow;
+    g.strokeStyle = 'rgba(255,255,255,.25)'; g.lineWidth = 2; g.beginPath(); g.moveTo(x0 - 20, base); g.lineTo(x1, base); g.stroke();
+    var pts = [];
+    g.save(); g.beginPath(); g.rect(x0 - 20, top - 20, x1 - x0 + 20, base - top + 22); g.clip();
+    for (var k = -1; k < N; k++){
+      var idx = n - (N - 1) + k, hgt = val(idx) * (base - top);
+      var bx = x0 + (k + slide) * bw + bw * 0.18, w2 = bw * 0.64;
+      if (k === N - 1) hgt *= grow;
+      var gr = g.createLinearGradient(0, base - hgt, 0, base); gr.addColorStop(0, '#f6d9a0'); gr.addColorStop(1, '#c99a4c');
+      g.fillStyle = gr; g.fillRect(bx, base - hgt, w2, hgt);
+      pts.push([bx + w2 / 2, base - hgt - 26]);
+    }
+    g.strokeStyle = '#8fd0ff'; g.lineWidth = 4; g.beginPath();
+    pts.forEach(function(p, i){ if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); }); g.stroke();
+    pts.forEach(function(p, i){ g.fillStyle = '#bfe4ff'; g.beginPath(); g.arc(p[0], p[1], i === pts.length - 1 ? 9 + 3 * pulse : 7, 0, 7); g.fill(); });
+    g.restore();
+    // ticker: the newest evaluation slides in
+    var si = schoolOf(n), su = Math.floor(rnd(n + 5) * SUB.length), sc = 11 + Math.floor(rnd(n + 9) * 8);
+    var off = (1 - ease(ph / 0.25)) * 60, al = Math.min(1, ph / 0.2);
+    g.globalAlpha = al; rr(40, 650 + off, W - 80, 104, 14); g.fillStyle = 'rgba(10,24,60,.45)'; g.fill();
+    g.strokeStyle = 'rgba(217,182,106,.7)'; g.lineWidth = 2; g.stroke();
+    g.fillStyle = '#f3e3b8'; g.font = '24px ' + F; g.fillText('Жаңа бағалау', 64, 690 + off);
+    g.fillStyle = '#ffffff'; g.font = 'bold 34px ' + F; g.fillText(SH[si] + ' · ' + SUB[su], 64, 732 + off);
+    g.fillStyle = '#8fd0ff'; g.font = 'bold 40px ' + F; g.textAlign = 'right'; g.fillText(sc + '/18', W - 64, 726 + off); g.textAlign = 'left';
+    g.globalAlpha = 1;
+    // glass glare
+    var gl = g.createLinearGradient(0, 0, W, H); gl.addColorStop(0, 'rgba(255,255,255,.10)'); gl.addColorStop(0.45, 'rgba(255,255,255,0)'); gl.addColorStop(1, 'rgba(255,255,255,.03)');
+    g.fillStyle = gl; g.fillRect(0, 0, W, H);
+  }
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, t0 = performance.now(), last = 0;
+  function loop(now){
+    var scene = document.getElementById('scene3d'), on = scene && getComputedStyle(scene).display !== 'none';
+    if (on && !document.hidden && now - last > 33){ draw((now - t0) / 1000 + 2); last = now; }
+    if (on) requestAnimationFrame(loop); else setTimeout(function(){ requestAnimationFrame(loop); }, 800);
+  }
+  draw(2.6);
+  if (!still) requestAnimationFrame(loop);
 })();
 </script>
 
@@ -684,6 +800,12 @@ const SCHOOLS = [
   'Абай атындағы №4 мектеп-лицейі','№5 ЖББМ КММ','№7 ЖББМ КММ','Қ.Сәтбаев атындағы ЖББМ КММ','№14 ЖББМ КММ',
   'Ә.Марғұлан ат. ЖББМ КММ','№16 ЖББМ КММ','Ы.Алтынсарин ат. мектеп-лицейі КММ','№25 ЖББМ КММ','№27 ЖББМ КММ'
 ];
+const SCHOOLS_S = {
+  kk: ['С.Сейфуллин','Б.Момышұлы','№3','Абай №4','№5','№7','Қ.Сәтбаев','№14','Ә.Марғұлан','№16','Ы.Алтынсарин','№25','№27'],
+  ru: ['С.Сейфуллин','Б.Момышулы','№3','Абай №4','№5','№7','К.Сатпаев','№14','А.Маргулан','№16','Ы.Алтынсарин','№25','№27'],
+  en: ['S. Seifullin','B. Momyshuly','No. 3','Abai No. 4','No. 5','No. 7','K. Satpayev','No. 14','A. Margulan','No. 16','Y. Altynsarin','No. 25','No. 27']
+};
+const COVER_U = { kk: ['сабақ','мұғалім'], ru: ['ур.','учит.'], en: ['lessons','teachers'] };
 const SCHOOLS_L = {
   kk: SCHOOLS,
   ru: ['Гимназия имени С.Сейфуллина','Школа-гимназия имени Б.Момышулы','Общеобразовательная школа №3','Школа-лицей №4 имени Абая',
@@ -1256,7 +1378,12 @@ function homeKpis(recs, a){
   const seg = k => tot ? `<i class="${k}" style="width:${(a.lv[k]/tot*100).toFixed(1)}%"></i>` : '';
   const lvb = k => `<button type="button" data-k="${k}"><span class="d" style="background:${lvColor[k]}"></span>${esc(lvName(k))} <b>${a.lv[k]}</b></button>`;
   const seen = new Set(recs.map(r=>r.school));
-  const cells = SCHOOLS.map((s,i)=>`<i class="${seen.has(s)?'on':''}" title="${esc(SCHOOLS_L[lang][i])}">${i+1}</i>`).join('');
+  const cells = SCHOOLS.map((s,i)=>{
+    const rs = recs.filter(r=>r.school===s), u = COVER_U[lang] || COVER_U.kk;
+    if(!rs.length) return `<i title="${esc(SCHOOLS_L[lang][i])}">${esc(SCHOOLS_S[lang][i])}</i>`;
+    const nt = new Set(rs.map(r=>(r.teacher||'').trim().toLowerCase())).size;
+    return `<i class="on" title="${esc(SCHOOLS_L[lang][i])}: ${rs.length} ${u[0]}, ${nt} ${u[1]}"><span class="nm">${esc(SCHOOLS_S[lang][i])}</span><span class="ct">${rs.length} ${u[0]} · ${nt} ${u[1]}</span></i>`;
+  }).join('');
   const km = (key,val,label) => `<button type="button" data-k="${key}"><b>${val}</b><span>${esc(label)}</span></button>`;
   return `<div class="kq"><button type="button" class="kqb ring" data-k="avg">${ring}<span class="rl">${esc(t('kAvgShort'))}</span></button><div><button type="button" class="kqb" data-k="quality"><span class="lbl">${esc(t('kQuality'))}</span><span class="big">${pc(a.avgPct)}</span></button>`
     + `<div class="lvs">${seg('hi')}${seg('mid')}${seg('lo')}</div><div class="lvl3">${lvb('hi')}${lvb('mid')}${lvb('lo')}</div>`
